@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewsVito Side Panel</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/sidepanel.css" />
+</head>
+<body>
+  <div class="sp-shell">
+    <header class="sp-header">
+      <button class="icon-btn hidden" id="btnBack" type="button" title="Back to feed"></button>
+      <img src="icons/icon48.png" alt="NewsVito" />
+      <strong>NewsVito</strong>
+      <button class="icon-btn" id="btnRefresh" type="button" title="Refresh feeds"></button>
+      <button class="icon-btn" id="btnOpenFull" type="button" title="Open full NewsVito tab"></button>
+    </header>
+
+    <div class="sp-controls" id="spControls">
+      <div class="sp-row">
+        <select class="sp-select" id="catSelect" aria-label="Category"></select>
+        <button class="btn btn-vito-soft" id="btnBriefing" type="button" style="height:30px;padding:0 9px;font-size:11.5px;"></button>
+      </div>
+      <input class="sp-search" type="search" id="searchInput" placeholder="Filter headlines, CVEs, sources…" />
+    </div>
+
+    <div class="sp-view" id="spView"></div>
+
+    <footer class="sp-vito-bar hidden" id="vitoBar">
+      <div class="progress-track"><div class="progress-fill" id="vitoFill"></div></div>
+      <div class="sp-vito-row">
+        <button class="vito-mini-play" id="btnPlayPause" type="button" title="Play / Pause Vito"></button>
+        <div class="sp-vito-info">
+          <strong id="vitoTitle">Vito</strong>
+          <span id="vitoMeta">Ready</span>
+        </div>
+        <button class="icon-btn" id="btnPrev" type="button" title="Previous"></button>
+        <button class="icon-btn" id="btnNext" type="button" title="Next"></button>
+        <button class="icon-btn" id="btnStop" type="button" title="Stop"></button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/sidepanel.js"></script>
+</body>
+</html>

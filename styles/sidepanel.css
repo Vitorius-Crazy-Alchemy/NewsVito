@@ -1,0 +1,212 @@
+/* NewsVito Brave Native Side Panel */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.sp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-app);
+}
+
+.sp-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sp-header img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.sp-header strong {
+  font-size: 14px;
+  flex: 1;
+}
+
+.sp-controls {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.sp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sp-select, .sp-search {
+  flex: 1;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  font-size: 12px;
+  min-width: 0;
+}
+
+.sp-view {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.sp-list {
+  padding: 6px 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.sp-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--border);
+}
+.sp-item.read .sp-title {
+  color: var(--text-read);
+  font-weight: 500;
+}
+.sp-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.sp-item-top .time { margin-left: auto; }
+.sp-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.32;
+}
+.sp-item-bot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-reader {
+  padding: 14px 14px 28px;
+}
+.sp-reader-title {
+  margin: 10px 0 8px;
+  font-size: 18px;
+  line-height: 1.28;
+  font-weight: 740;
+}
+.sp-reader-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sp-reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.sp-body {
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+.sp-block {
+  margin: 0 0 0.9em;
+  padding: 4px 8px;
+  border-left: 3px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.sp-block:hover { background: var(--bg-hover); }
+.sp-block.tts-active {
+  background: var(--vito-soft);
+  border-left-color: var(--vito);
+}
+.sp-block.block-h2, .sp-block.block-h3 {
+  font-weight: 700;
+  font-size: 1.08em;
+  margin-top: 1.1em;
+}
+.sp-block.block-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  padding: 9px;
+}
+
+.sp-vito-bar {
+  border-top: 1px solid var(--vito-border);
+  background: var(--bg-elevated);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.sp-vito-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sp-vito-info {
+  flex: 1;
+  min-width: 0;
+}
+.sp-vito-info strong {
+  display: block;
+  font-size: 11.8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-vito-info span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.vito-mini-play {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--vito);
+  color: var(--vito-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.progress-track {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--vito);
+  width: 0%;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewsVito</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <img src="icons/icon48.png" alt="NewsVito" />
+      <div class="popup-brand">
+        <strong>NewsVito</strong>
+        <span id="popupSub">Hacking · AI · Security</span>
+      </div>
+      <button class="icon-btn" id="btnRefresh" type="button" title="Refresh all feeds"></button>
+      <button class="icon-btn" id="btnSidePanel" type="button" title="Open Brave Side Panel"></button>
+      <button class="btn btn-primary" id="btnOpenApp" type="button" style="height:29px;padding:0 10px;font-size:11.8px;">Reader</button>
+    </header>
+
+    <div class="popup-vito-bar">
+      <button class="btn btn-vito" id="btnBriefing" type="button"></button>
+      <div class="popup-vito-note">Vito reads your top headlines &amp; summaries newest first in a male voice.</div>
+    </div>
+
+    <div class="popup-cats" id="catStrip"></div>
+    <div class="popup-list" id="articleList"></div>
+
+    <footer class="popup-footer">
+      <span id="footerStats">0 stories</span>
+      <span id="footerUpdated">Newest → Oldest</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

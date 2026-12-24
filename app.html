@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewsVito — Hacking, AI &amp; Security Reader</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Categories and navigation">
+      <div class="brand-row">
+        <img src="icons/icon48.png" alt="NewsVito icon" />
+        <div class="brand-title">
+          <strong>NewsVito</strong>
+          <span>Hacking · AI · Security</span>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="btnRefresh" type="button"></button>
+        <button class="btn btn-vito-soft" id="btnBriefing" type="button"></button>
+        <div class="refresh-progress hidden" id="refreshProgress">
+          <span id="refreshStatusText">Fetching feeds...</span>
+          <div class="progress-track"><div class="progress-fill" id="refreshProgressFill"></div></div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll" id="sidebarNav" aria-label="Views and categories"></nav>
+
+      <div class="sidebar-footer">
+        <button class="vito-mini-status" id="btnVitoStatus" type="button" title="Configure Vito's voice">
+          <span class="vito-dot"></span>
+          <span id="vitoMiniLabel">Vito · Selecting male voice…</span>
+        </button>
+        <div class="sidebar-footer-row">
+          <button class="btn btn-ghost" id="btnManageFeeds" type="button" style="flex:1;height:30px;font-size:11.8px;"></button>
+          <button class="icon-btn" id="btnVoiceSettings" type="button" title="Vito voice settings"></button>
+          <button class="icon-btn" id="btnThemeToggle" type="button" title="Toggle dark/light theme"></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Chronological Feed -->
+    <section class="feed-pane" aria-label="News feed">
+      <header class="feed-header">
+        <div class="feed-title-row">
+          <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+            <button class="icon-btn hidden" id="btnMenuMobile" type="button" aria-label="Toggle categories"></button>
+            <h1 id="feedHeading">All News</h1>
+          </div>
+          <button class="icon-btn" id="btnMarkAllRead" type="button" title="Mark visible articles as read"></button>
+        </div>
+
+        <div class="feed-meta-row">
+          <span id="feedCountLabel">0 articles</span>
+          <span id="lastUpdatedLabel">Never refreshed</span>
+          <select class="sort-pill" id="sortSelect" aria-label="Sort articles">
+            <option value="newest">Newest → Oldest</option>
+            <option value="oldest">Oldest → Newest</option>
+            <option value="priority">Threat Priority</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <span id="searchIconSlot"></span>
+          <input type="search" id="searchInput" placeholder="Search headlines, CVEs, sources, AI…" autocomplete="off" />
+          <button class="search-clear hidden" id="btnClearSearch" type="button" aria-label="Clear search"></button>
+        </div>
+
+        <div class="filter-strip">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="unread" type="button">Unread</button>
+          <button class="chip" data-filter="today" type="button">Today</button>
+          <button class="chip" data-filter="cve" type="button">Has CVE</button>
+          <button class="chip" data-filter="critical" type="button">Critical</button>
+          <select class="source-select" id="sourceFilter" aria-label="Filter by source">
+            <option value="all">All sources</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="feed-list" id="feedList" role="list"></div>
+    </section>
+
+    <!-- Right Readable Article Pane -->
+    <main class="reader-pane" aria-label="Article reader">
+      <div class="reader-toolbar" id="readerToolbar">
+        <span class="reader-status-badge" id="readerStatusBadge">Ready</span>
+        <span class="reader-toolbar-spacer"></span>
+        <button class="icon-btn" id="btnRefetchArticle" type="button" title="Reload full article text"></button>
+        <button class="icon-btn" id="btnFontToggle" type="button" title="Switch sans / serif reading font">Aa</button>
+        <button class="icon-btn" id="btnFontDec" type="button" title="Smaller text">A−</button>
+        <button class="icon-btn" id="btnFontInc" type="button" title="Larger text">A+</button>
+        <button class="icon-btn" id="btnSaveArticle" type="button" title="Bookmark article"></button>
+        <button class="icon-btn" id="btnCopyLink" type="button" title="Copy article URL"></button>
+        <a class="icon-btn" id="btnOpenExternal" href="#" target="_blank" rel="noopener noreferrer" title="Open original article"></a>
+      </div>
+
+      <div class="reader-scroll" id="readerScroll">
+        <div id="readerContent"></div>
+      </div>
+    </main>
+
+    <!-- Persistent Bottom Vito TTS Dock -->
+    <footer class="vito-dock hidden" id="vitoDock" aria-label="Vito text-to-speech player">
+      <div class="vito-progress-bar" id="vitoProgressBar" title="Click to jump in Vito's narration">
+        <div class="vito-progress-fill" id="vitoProgressFill"></div>
+      </div>
+      <div class="vito-dock-row">
+        <div class="vito-now">
+          <div class="vito-now-avatar" id="vitoEqAvatar">
+            <div class="eq-bars" id="vitoEqBars"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="vito-now-text">
+            <div class="vito-now-title" id="vitoNowTitle">Vito is ready</div>
+            <div class="vito-now-sub" id="vitoNowSub">Click any story or sentence to listen</div>
+          </div>
+        </div>
+
+        <div class="vito-controls">
+          <button class="icon-btn" id="vitoPrevBtn" type="button" title="Previous sentence ([)"></button>
+          <button class="vito-play-main" id="vitoPlayPauseBtn" type="button" title="Play / Pause Vito (Space)"></button>
+          <button class="icon-btn" id="vitoNextBtn" type="button" title="Next sentence (])"></button>
+          <button class="icon-btn" id="vitoStopBtn" type="button" title="Stop Vito"></button>
+        </div>
+
+        <div class="vito-right">
+          <button class="chip" id="vitoAutoNextBtn" type="button" title="Auto-read next article when done">Auto-next</button>
+          <select class="rate-select" id="vitoRateQuick" aria-label="Vito speaking speed">
+            <option value="0.75">0.75×</option>
+            <option value="0.9">0.9×</option>
+            <option value="1">1.0×</option>
+            <option value="1.15">1.15×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="1.75">1.75×</option>
+            <option value="2">2.0×</option>
+          </select>
+          <button class="icon-btn" id="vitoDockSettingsBtn" type="button" title="Vito voice settings"></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalCard">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Close modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
